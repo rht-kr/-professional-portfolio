@@ -128,3 +128,4 @@ Backend on Render:
 2. Use `npm install` as the build command and `npm start` as the start command.
 3. Add `MONGO_URI`, `JWT_SECRET`, `JWT_EXPIRES_IN`, `ADMIN_NAME`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `CLIENT_URL`, and `NODE_ENV=production`. Add `RESEND_API_KEY` and `CONTACT_FROM_EMAIL` if contact email delivery is enabled.
 4. Set `CLIENT_URL` to the Vercel frontend URL.
+# -professional-portfolio
