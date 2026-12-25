@@ -20,7 +20,8 @@ const app = express();
 
 app.use(helmet());
 
-const allowedOrigins = (process.env.CLIENT_URL || "")
+const defaultClientUrl = process.env.NODE_ENV === "production" ? "" : "http://localhost:5173";
+const allowedOrigins = (process.env.CLIENT_URL || defaultClientUrl)
     .split(",")
     .map((origin) => origin.trim())
     .filter(Boolean);
@@ -54,7 +55,13 @@ const loginLimiter = rateLimit({
 
 const contactLimiter = rateLimit({
     windowMs: 15 * 60 * 1000,
-    limit: 5
+    limit: 20,
+    standardHeaders: "draft-7",
+    legacyHeaders: false,
+    message: {
+        success: false,
+        message: "Too many contact attempts. Please wait a few minutes and try again.",
+    },
 });
 
 const assistantLimiter = rateLimit({
@@ -86,7 +93,8 @@ app.use("/api/admin", adminRoutes);
 app.use(notFound);
 app.use(errorHandler);
 
-const PORT = process.env.PORT || 5000;
+// Keep the default aligned with the frontend Vite proxy and backend/.env.example.
+const PORT = process.env.PORT || 5001;
 
 const startServer = async () => {
     try {

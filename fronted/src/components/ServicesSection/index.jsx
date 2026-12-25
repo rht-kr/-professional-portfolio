@@ -12,7 +12,11 @@ const services = [
 const ServicesSection = () => (
     <section className="section" id="services">
         <div className="container">
-            <div className="section-heading"><span className="eyebrow">Services</span><AnimatedText as="h2">What I can build.</AnimatedText></div>
+            <div className="section-heading services-section-heading">
+                <span className="eyebrow">How I can help</span>
+                <h2 className="services-heading-title">Services</h2>
+                <p className="services-heading-summary">What I can build, from responsive interfaces to complete full-stack applications.</p>
+            </div>
             <div className="services-grid">
                 {services.map(({ icon: Icon, title, text }) => (
                     <article className="service" key={title}>

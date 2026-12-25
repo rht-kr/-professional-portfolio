@@ -1,6 +1,6 @@
 import { motion, useReducedMotion } from "framer-motion";
 
-const AnimatedText = ({ as = "p", children, className = "" }) => {
+const AnimatedText = ({ as = "p", children, className = "", id }) => {
     const prefersReducedMotion = useReducedMotion();
     const text = (Array.isArray(children) ? children.join(" ") : String(children))
         .replace(/\s+/g, " ")
@@ -31,8 +31,11 @@ const AnimatedText = ({ as = "p", children, className = "" }) => {
 
     return (
         <MotionTag
+            id={id}
             className={`animated-text${isHeading ? " animated-text--heading" : ""} ${className}`.trim()}
-            initial={prefersReducedMotion ? false : "hidden"}
+            // Keep copy visible before its viewport animation runs. This avoids sections
+            // appearing blank if a scroll observer starts late or misses an initial entry.
+            initial={false}
             whileInView={prefersReducedMotion ? undefined : "visible"}
             viewport={{ once: true, amount: 0.45 }}
             variants={{

@@ -1,20 +1,25 @@
-import { ArrowUpRight, GraduationCap } from "lucide-react";
-import AnimatedText from "../AnimatedText";
+import { GraduationCap } from "lucide-react";
 
 const EducationSection = () => (
     <section className="section" id="experience">
         <div className="container education-layout">
             <div className="section-heading">
-                <span className="eyebrow">Experience & Education</span>
-                <AnimatedText as="h2">A foundation in computer science. A focus on building what’s next.</AnimatedText>
+                <span className="eyebrow">Education</span>
+                <h2 className="education-title">B.Tech in Computer Science.</h2>
+                <p className="education-summary">
+                    Graduated in 2024 with a 7.69 CGPA. My studies shaped my interest in frontend engineering and full-stack development.
+                </p>
             </div>
             <article className="education-card holographic-panel">
                 <div className="education-mark"><GraduationCap size={24} /></div>
                 <div className="education-content">
-                    <span className="education-year">2024</span>
-                    <AnimatedText as="h3">B.Tech in Computer Science</AnimatedText>
-                    <AnimatedText>Computer Science graduate with a strong interest in frontend engineering and full-stack development.</AnimatedText>
-                    <div className="education-result"><span>CGPA</span><strong>7.69</strong><ArrowUpRight size={17} /></div>
+                    <span className="education-year">COMPLETED · 2024</span>
+                    <h3>Degree details</h3>
+                    <dl className="education-facts">
+                        <div><dt>Qualification</dt><dd>B.Tech</dd></div>
+                        <div><dt>Field of study</dt><dd>Computer Science</dd></div>
+                        <div className="education-facts__score"><dt>CGPA</dt><dd>7.69</dd></div>
+                    </dl>
                 </div>
                 <span className="education-watermark" aria-hidden="true">B.TECH</span>
             </article>

@@ -4,7 +4,6 @@ import { useTheme } from "../../context/themeContext";
 import { Moon, Sun, Menu, X, Orbit, Search } from "lucide-react";
 import GithubIcon from "../GithubIcon";
 import LinkedInIcon from "../LinkedInIcon";
-import SoundControl from "../SoundControl";
 
 const Navbar = () => {
     const { theme, toggleTheme } = useTheme();
@@ -38,8 +37,7 @@ const Navbar = () => {
         { label: "Skills", target: "skills" },
         { label: "Projects", target: "projects" },
         { label: "GitHub", target: "github" },
-        { label: "Experience", target: "experience" },
-        { label: "Services", target: "services" },
+        { label: "Education", target: "experience" },
         { label: "Contact", target: "contact" },
     ];
 
@@ -76,7 +74,6 @@ const Navbar = () => {
                     <a className="icon-button" href="https://www.linkedin.com/in/rht-kr16/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">
                         <LinkedInIcon size={20} />
                     </a>
-                    <SoundControl />
                     <button
                         className="icon-button"
                         onClick={() => {

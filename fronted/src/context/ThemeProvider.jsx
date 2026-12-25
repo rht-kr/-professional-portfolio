@@ -6,7 +6,7 @@ const themes = ["dark", "light", "cosmic"];
 const ThemeProvider = ({ children }) => {
     const [theme, setTheme] = useState(() => {
         const savedTheme = localStorage.getItem("portfolio-theme");
-        return themes.includes(savedTheme) ? savedTheme : "dark";
+        return themes.includes(savedTheme) ? savedTheme : "light";
     });
 
     useEffect(() => {

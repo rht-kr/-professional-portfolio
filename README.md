@@ -26,6 +26,19 @@ Prerequisites:
 - Visual Studio Code
 - A running MongoDB instance, or a reachable Atlas connection string
 
+Install each app once, copy the backend environment template on a fresh checkout, start MongoDB, then run both apps from the repository root:
+
+```bash
+npm install --prefix backend
+npm install --prefix fronted
+test -f backend/.env || cp backend/.env.example backend/.env
+npm run dev
+```
+
+The root command waits for the backend health endpoint before starting Vite, so the frontend does not race the API during startup. If a backend or frontend process exits, the root command stops the other process and prints the setup error.
+
+To run the apps separately, use the commands below.
+
 Frontend:
 
 ```bash
@@ -57,6 +70,8 @@ The backend connects to MongoDB before it starts listening, so MongoDB must be r
 ## Contact Form Troubleshooting
 
 The contact form submits to `POST /api/contact`. In local development, Vite forwards `/api` requests to `VITE_API_URL` (or `http://localhost:5001` when it is unset), avoiding browser CORS issues. Start MongoDB, then run `npm run dev` from `backend`; the backend must be listening before the form can submit. Check `http://localhost:5001/` for the backend health response and check the backend terminal if startup fails. Email notifications are optional; without Resend settings, valid messages are still saved in MongoDB.
+
+To receive contact notifications by email, add `RESEND_API_KEY` and `CONTACT_FROM_EMAIL` to `backend/.env`, then restart the backend. `CONTACT_FROM_EMAIL` must use a domain verified in Resend for normal delivery. Resend's `onboarding@resend.dev` test sender is restricted to the email address on that Resend account. Keep the API key on the backend; never add it to `fronted/.env` or a `VITE_` variable. The form now reports whether the message was saved, the notification was sent, or the provider rejected it.
 
 ## Scripts
 

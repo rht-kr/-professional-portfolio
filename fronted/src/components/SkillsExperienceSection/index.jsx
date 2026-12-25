@@ -1,6 +1,5 @@
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "framer-motion";
-import AnimatedText from "../AnimatedText";
 
 const SkillsScene = lazy(() => import("./SkillsScene"));
 
@@ -43,10 +42,12 @@ const SkillsExperienceSection = ({ pageIsVisible }) => {
     return (
         <section className="section" id="skills">
             <div className="container">
-                <div className="section-heading">
-                    <span className="eyebrow">Technology Stack</span>
-                    <AnimatedText as="h2">Tools I use to build for the web.</AnimatedText>
-                    <AnimatedText>A versatile toolkit across modern frontend, backend, and data technologies.</AnimatedText>
+                <div className="section-heading skills-section-heading">
+                    <span className="eyebrow">Skills &amp; tools</span>
+                    <h2 className="skills-heading-title">Technology Stack</h2>
+                    <p className="skills-heading-summary">
+                        Tools I use to build for the web, across modern frontend, backend, and data technologies.
+                    </p>
                 </div>
                 <div className="skills-stage" ref={stageRef}>
                     {sceneLoaded && (

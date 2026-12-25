@@ -1,0 +1,10 @@
+{
+  "name": "rohit-kumar-portfolio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/dev.js",
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix fronted run dev"
+  }
+}

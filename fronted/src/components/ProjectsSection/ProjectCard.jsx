@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import GithubIcon from "../GithubIcon";
 import AnimatedText from "../AnimatedText";
 
-const ProjectCard = ({ project, index, prefersReducedMotion, onSelect }) => {
+const ProjectCard = ({ project, index, prefersReducedMotion, onSelect, onPreview }) => {
     const [imageFailed, setImageFailed] = useState(false);
     const cardRef = useRef(null);
 
@@ -94,15 +94,14 @@ const ProjectCard = ({ project, index, prefersReducedMotion, onSelect }) => {
                             <button
                                 className="button project-card__action"
                                 type="button"
-                                disabled
-                                title="A live demo URL has not been added for this project."
-                                aria-label={`${project.title} live demo is not available`}
+                                onClick={() => onPreview(project)}
+                                aria-label={`Preview ${project.title}`}
                             >
-                                <ExternalLink size={15} /> Not deployed
+                                <Play size={15} /> Preview
                             </button>
                         )}
-                        <button className="project-details-link" type="button" onClick={() => onSelect(project)}>
-                            <Play size={14} /> Details
+                        <button className="project-details-link" type="button" onClick={() => onSelect(project)} aria-label={`Open ${project.title} project details`}>
+                            <Play size={14} /> Open project
                         </button>
                     </div>
                 </div>

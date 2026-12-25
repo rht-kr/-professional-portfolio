@@ -2,7 +2,9 @@
 const Message = require("../models/Message");
 
 const sendNotificationEmail = async ({ name, email, subject, message }) => {
-    if (!process.env.RESEND_API_KEY || !process.env.CONTACT_FROM_EMAIL) return false;
+    if (!process.env.RESEND_API_KEY || !process.env.CONTACT_FROM_EMAIL) {
+        return { sent: false, status: "not_configured" };
+    }
 
     try {
         const response = await fetch("https://api.resend.com/emails", {
@@ -22,13 +24,14 @@ const sendNotificationEmail = async ({ name, email, subject, message }) => {
         });
 
         if (!response.ok) {
-            console.error(`Contact email provider returned HTTP ${response.status}.`);
-            return false;
+            const providerMessage = await response.text().catch(() => "");
+            console.error(`Contact email provider returned HTTP ${response.status}: ${providerMessage.slice(0, 500)}`);
+            return { sent: false, status: "failed" };
         }
-        return true;
+        return { sent: true, status: "sent" };
     } catch (error) {
         console.error(`Contact email delivery failed: ${error.message}`);
-        return false;
+        return { sent: false, status: "failed" };
     }
 };
 
@@ -75,7 +78,7 @@ const createMessage = async (req, res) => {
             subject: (subject || "").trim().slice(0, 150),
             message: cleanMessage
         });
-        const emailSent = await sendNotificationEmail({
+        const emailResult = await sendNotificationEmail({
             name: cleanName,
             email: cleanEmail,
             subject: (subject || "").trim().slice(0, 150),
@@ -85,7 +88,8 @@ const createMessage = async (req, res) => {
         res.status(201).json({
             success: true,
             message: "Message received successfully",
-            emailSent,
+            emailSent: emailResult.sent,
+            emailStatus: emailResult.status,
             data: newMessage
         });
 

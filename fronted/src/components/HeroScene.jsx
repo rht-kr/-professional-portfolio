@@ -45,7 +45,7 @@ const SparkleField = ({ count }) => {
                 <bufferAttribute attach="attributes-position" args={[positions, 3]} />
             </bufferGeometry>
             <pointsMaterial
-                color="#9bdeff"
+                color="#9edbff"
                 size={0.045}
                 transparent
                 opacity={0.68}
@@ -71,8 +71,8 @@ const GlassPanel = ({ position, rotation, label }) => {
                 <mesh>
                     <boxGeometry args={[1.38, 0.62, 0.045]} />
                     <meshPhysicalMaterial
-                        color="#111a3a"
-                        emissive="#243b83"
+                        color="#111a35"
+                        emissive="#334caa"
                         emissiveIntensity={0.28}
                         metalness={0.35}
                         roughness={0.16}
@@ -81,23 +81,23 @@ const GlassPanel = ({ position, rotation, label }) => {
                     />
                 </mesh>
                 <lineSegments geometry={frameGeometry}>
-                    <lineBasicMaterial color="#87eaff" toneMapped={false} />
+                    <lineBasicMaterial color="#9edbff" toneMapped={false} />
                 </lineSegments>
                 <mesh position={[-0.31, 0.1, 0.035]}>
                     <planeGeometry args={[0.55, 0.035]} />
-                    <meshBasicMaterial color="#b4a1ff" transparent opacity={0.88} />
+                    <meshBasicMaterial color="#bea5ff" transparent opacity={0.88} />
                 </mesh>
                 <mesh position={[-0.23, -0.02, 0.035]}>
                     <planeGeometry args={[0.7, 0.018]} />
-                    <meshBasicMaterial color="#89dff5" transparent opacity={0.62} />
+                    <meshBasicMaterial color="#9edbff" transparent opacity={0.62} />
                 </mesh>
                 <mesh position={[-0.34, -0.12, 0.035]}>
                     <planeGeometry args={[0.48, 0.018]} />
-                    <meshBasicMaterial color="#89dff5" transparent opacity={0.38} />
+                    <meshBasicMaterial color="#9edbff" transparent opacity={0.38} />
                 </mesh>
                 <mesh position={[0.51, -0.2, 0.04]}>
                     <circleGeometry args={[0.035, 16]} />
-                    <meshBasicMaterial color={label === "UI" ? "#a78bfa" : "#67e8f9"} />
+                    <meshBasicMaterial color={label === "UI" ? "#bea5ff" : "#9edbff"} />
                 </mesh>
             </group>
         </FloatingGroup>
@@ -256,8 +256,8 @@ const SceneContents = ({ prefersReducedMotion }) => {
     return (
         <>
             <ambientLight intensity={0.55} />
-            <pointLight ref={lightRef} color="#8b5cf6" intensity={20} distance={9} />
-            <pointLight color="#22d3ee" intensity={8} distance={7} position={[-3, -2, -2]} />
+            <pointLight ref={lightRef} color="#9a7dff" intensity={18} distance={9} />
+            <pointLight color="#61cfff" intensity={8} distance={7} position={[-3, -2, -2]} />
             <SparkleField count={particleCount} />
             <group ref={worldRef}>
                 <group ref={orbitRef}>
@@ -275,21 +275,21 @@ const SceneContents = ({ prefersReducedMotion }) => {
                     </mesh>
                     <mesh scale={1.17}>
                         <icosahedronGeometry args={[1.08, 2]} />
-                        <meshBasicMaterial color="#a8f3ff" wireframe transparent opacity={0.2} />
+                        <meshBasicMaterial color="#a8cfff" wireframe transparent opacity={0.2} />
                     </mesh>
                     <mesh rotation={[0.8, 0.3, 0.2]}>
                         <torusGeometry args={[1.55, 0.009, 8, 128]} />
-                        <meshBasicMaterial color="#4de4ff" transparent opacity={0.72} />
+                        <meshBasicMaterial color="#9edbff" transparent opacity={0.72} />
                     </mesh>
                     <mesh rotation={[1.28, -0.5, 0.6]}>
                         <torusGeometry args={[1.82, 0.006, 8, 128]} />
-                        <meshBasicMaterial color="#a78bfa" transparent opacity={0.5} />
+                        <meshBasicMaterial color="#bea5ff" transparent opacity={0.5} />
                     </mesh>
                     <mesh rotation={[0.18, 0.26, 0.08]}>
                         <torusGeometry args={[1.22, 0.055, 16, 160]} />
                         <meshStandardMaterial
-                            color="#75edff"
-                            emissive="#35dfff"
+                            color="#9edbff"
+                            emissive="#697df0"
                             emissiveIntensity={2.2}
                             metalness={0.7}
                             roughness={0.16}
@@ -299,12 +299,33 @@ const SceneContents = ({ prefersReducedMotion }) => {
                         <torusGeometry args={[1.08, 0.012, 8, 160]} />
                         <meshBasicMaterial color="#bd9bff" toneMapped={false} />
                     </mesh>
-                    <HolographicAvatar />
+                    <group position={[0, 0.05, 0.12]}>
+                        <mesh scale={0.7}>
+                            <icosahedronGeometry args={[1, 2]} />
+                            <meshPhysicalMaterial
+                                color="#9edbff"
+                                emissive="#7660e9"
+                                emissiveIntensity={0.38}
+                                metalness={0.72}
+                                roughness={0.2}
+                                clearcoat={1}
+                                clearcoatRoughness={0.15}
+                            />
+                        </mesh>
+                        <mesh scale={0.83} rotation={[0.24, 0.2, 0]}>
+                            <icosahedronGeometry args={[1, 1]} />
+                            <meshBasicMaterial color="#83d7ff" wireframe transparent opacity={0.4} />
+                        </mesh>
+                        <mesh rotation={[0.5, 0.7, 0.2]}>
+                            <torusGeometry args={[0.94, 0.012, 8, 128]} />
+                            <meshBasicMaterial color="#decfff" transparent opacity={0.72} />
+                        </mesh>
+                    </group>
                     <group ref={beamRef} position={[0, 0, -0.72]}>
                         <mesh rotation={[0, 0, 0.28]}>
                             <cylinderGeometry args={[0.015, 0.075, 2.5, 8]} />
                             <meshBasicMaterial
-                                color="#55dcff"
+                                color="#9a7dff"
                                 transparent
                                 opacity={0.13}
                                 blending={THREE.AdditiveBlending}
@@ -314,7 +335,7 @@ const SceneContents = ({ prefersReducedMotion }) => {
                         <mesh rotation={[0, 0, -0.48]}>
                             <cylinderGeometry args={[0.012, 0.055, 2.15, 8]} />
                             <meshBasicMaterial
-                                color="#9d71ff"
+                                color="#61cfff"
                                 transparent
                                 opacity={0.12}
                                 blending={THREE.AdditiveBlending}
@@ -325,13 +346,13 @@ const SceneContents = ({ prefersReducedMotion }) => {
                     <FloatingGroup speed={1.7} rotationIntensity={1.1} floatIntensity={0.35}>
                         <mesh position={[1.78, 0.72, 0.15]} scale={0.2}>
                             <octahedronGeometry args={[1, 0]} />
-                            <meshStandardMaterial color="#9aeaff" emissive="#28d9ff" emissiveIntensity={1.4} metalness={0.55} roughness={0.2} />
+                            <meshStandardMaterial color="#9edbff" emissive="#697df0" emissiveIntensity={1.1} metalness={0.55} roughness={0.2} />
                         </mesh>
                     </FloatingGroup>
                     <FloatingGroup speed={1.3} rotationIntensity={0.8} floatIntensity={0.28}>
                         <mesh position={[-1.85, -0.62, 0.1]} scale={0.14}>
                             <icosahedronGeometry args={[1, 0]} />
-                            <meshStandardMaterial color="#c4a4ff" emissive="#8b5cf6" emissiveIntensity={1.5} metalness={0.45} roughness={0.2} />
+                            <meshStandardMaterial color="#83d7ff" emissive="#4e6ee8" emissiveIntensity={1.1} metalness={0.45} roughness={0.2} />
                         </mesh>
                     </FloatingGroup>
                 </group>

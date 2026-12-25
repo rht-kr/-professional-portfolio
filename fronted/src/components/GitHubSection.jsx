@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ExternalLink, RefreshCw, Star } from "lucide-react";
+import { ArrowUpRight, ExternalLink, RefreshCw, Star } from "lucide-react";
 import AnimatedText from "./AnimatedText";
 import GithubIcon from "./GithubIcon";
 
@@ -29,6 +29,15 @@ const safeRepositoryUrl = (value) => {
     } catch {
         return "";
     }
+};
+
+const formatUpdatedAt = (value) => {
+    const updatedAt = Date.parse(value);
+    if (!Number.isFinite(updatedAt)) return "";
+    const days = Math.floor((Date.now() - updatedAt) / 86_400_000);
+    const relative = new Intl.RelativeTimeFormat("en", { numeric: "auto" });
+    if (days < 1) return "Updated today";
+    return `Updated ${relative.format(-days, "day")}`;
 };
 
 const GitHubSection = () => {
@@ -89,10 +98,12 @@ const GitHubSection = () => {
     return (
         <section className="section" id="github">
             <div className="container">
-                <div className="section-heading">
-                    <span className="eyebrow">GitHub Activity</span>
-                    <AnimatedText as="h2">Open source, straight from the source.</AnimatedText>
-                    <AnimatedText>Live profile and public repository details loaded directly from GitHub.</AnimatedText>
+                <div className="section-heading github-section-heading">
+                    <span className="eyebrow">GitHub profile</span>
+                    <h2 className="github-heading-title">GitHub Activity</h2>
+                    <p className="github-heading-summary">
+                        Open source, straight from the source. Live profile and public repository details loaded directly from GitHub.
+                    </p>
                 </div>
 
                 {loading && <p className="github-status" role="status">Loading public GitHub data…</p>}
@@ -155,21 +166,25 @@ const GitHubSection = () => {
                                     if (!repositoryUrl || typeof repository.name !== "string") return null;
 
                                     return (
-                                        <article className="github-repository holographic-panel" key={repository.id}>
+                                        <article className="github-repository" key={repository.id}>
                                             <div className="github-repository__heading">
-                                                <GithubIcon size={18} />
-                                                <h3>{repository.name}</h3>
+                                                <span className="github-repository__icon"><GithubIcon size={19} /></span>
+                                                <div className="github-repository__identity">
+                                                    <span className="github-repository__owner">{repository.owner?.login || GITHUB_USER} /</span>
+                                                    <h3><a href={repositoryUrl} target="_blank" rel="noopener noreferrer">{repository.name}</a></h3>
+                                                </div>
                                             </div>
-                                            <p>{repository.description || "No description published for this repository."}</p>
+                                            <p>{repository.description || "A public repository from Rohit’s GitHub profile."}</p>
                                             <div className="github-repository__meta">
-                                                {repository.language && <span>{repository.language}</span>}
+                                                {repository.language && <span className="github-repository__language"><i />{repository.language}</span>}
                                                 {Number.isFinite(repository.stargazers_count) && (
                                                     <span><Star size={14} /> {repository.stargazers_count}</span>
                                                 )}
-                                                <a href={repositoryUrl} target="_blank" rel="noopener noreferrer" aria-label={`Open ${repository.name} on GitHub`}>
-                                                    View repository <ExternalLink size={14} />
-                                                </a>
+                                                <span className="github-repository__updated">{formatUpdatedAt(repository.updated_at)}</span>
                                             </div>
+                                            <a className="github-repository__open" href={repositoryUrl} target="_blank" rel="noopener noreferrer" aria-label={`Open ${repository.name} on GitHub`}>
+                                                Open repository <ArrowUpRight size={16} />
+                                            </a>
                                         </article>
                                     );
                                 })}

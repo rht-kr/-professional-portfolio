@@ -1,13 +1,11 @@
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { motion, useInView, useReducedMotion } from "framer-motion";
 import { ArrowDown, Download, Code2, Database, Server, ArrowUpRight } from "lucide-react";
-import GithubIcon from "../GithubIcon";
-import LinkedInIcon from "../LinkedInIcon";
 import AnimatedText from "../AnimatedText";
 
 const HeroScene = lazy(() => import("../HeroScene"));
 const roleTitles = ["Full Stack Developer", "React Developer", "Java Developer"];
-const intro = "I build scalable web applications and polished digital experiences with React, Node.js and modern cloud technologies.";
+const intro = "I build responsive web applications from the interface to the API, using React, Node.js and MongoDB.";
 
 const Hero = ({ pageIsVisible }) => {
     const sceneRef = useRef(null);
@@ -60,30 +58,14 @@ const Hero = ({ pageIsVisible }) => {
                     <h1 aria-label="Hi, I’m Rohit Kumar.">
                         <span aria-hidden="true">Hi, I’m </span>
                         <span className="kinetic-name" aria-hidden="true">
-                            {"Rohit Kumar.".split("").map((character, index) => (
-                                <motion.span
-                                    className="kinetic-name__letter"
-                                    key={`${character}-${index}`}
-                                    initial={prefersReducedMotion ? false : {
-                                        opacity: 0,
-                                        x: index % 2 === 0 ? -18 : 18,
-                                        y: index % 3 === 0 ? -24 : 20,
-                                        z: -70,
-                                        rotateX: index % 2 === 0 ? 100 : -100,
-                                        filter: "blur(8px)",
-                                    }}
-                                    animate={{ opacity: 1, x: 0, y: 0, z: 0, rotateX: 0, filter: "blur(0px)" }}
-                                    transition={{
-                                        duration: 0.68,
-                                        delay: prefersReducedMotion ? 0 : 0.16 + index * 0.055,
-                                        ease: [0.2, 0.78, 0.2, 1],
-                                    }}
-                                >
-                                    <span className="gradient-text kinetic-name__glyph">
-                                        {character === " " ? "\u00a0" : character}
-                                    </span>
-                                </motion.span>
-                            ))}
+                            <motion.span
+                                className="kinetic-name__glyph"
+                                initial={prefersReducedMotion ? false : { y: 14, rotateX: -16 }}
+                                animate={{ y: 0, rotateX: 0 }}
+                                transition={{ duration: 0.72, delay: 0.18, ease: [0.2, 0.78, 0.2, 1] }}
+                            >
+                                Rohit Kumar.
+                            </motion.span>
                         </span>
                     </h1>
                     <div className="hero-role" aria-label="Full Stack Developer, React Developer, Java Developer">
@@ -91,23 +73,11 @@ const Hero = ({ pageIsVisible }) => {
                     </div>
                     <AnimatedText className="hero-intro">{intro}</AnimatedText>
                     <div className="hero-buttons">
-                        <a className="button primary" href="#projects">View Projects <ArrowDown size={17} /></a>
-                        <a className="button" href="#contact">Hire Me <ArrowUpRight size={17} /></a>
-                        <a className="button" href="https://github.com/rht-kr" target="_blank" rel="noopener noreferrer">
-                            <GithubIcon size={17} /> GitHub Profile
-                        </a>
-                        <a className="button" href="https://www.linkedin.com/in/rht-kr16/" target="_blank" rel="noopener noreferrer">
-                            <LinkedInIcon size={17} /> LinkedIn Profile
-                        </a>
+                        <a className="button primary" href="#projects">View selected work <ArrowDown size={17} /></a>
+                        <a className="button" href="#contact">Get in touch <ArrowUpRight size={17} /></a>
                         <a className="button" href="/Rohit-Kumar-Resume.pdf" download="Rohit-Kumar-Resume.pdf">
-                            <Download size={17} /> Download Resume
+                            <Download size={17} /> Download CV
                         </a>
-                    </div>
-                    <div className="hero-social">
-                        <a href="https://www.linkedin.com/in/rht-kr16/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-                            <LinkedInIcon size={17} />
-                        </a>
-                        <span>Building thoughtful products, end to end.</span>
                     </div>
                 </motion.div>
 

@@ -41,12 +41,13 @@ const AboutSection = ({ pageIsVisible }) => {
         <section className="section" id="about">
             <div className="container about-layout">
                 <div className="section-heading">
-                    <span className="eyebrow">About Rohit</span>
-                    <AnimatedText as="h2">Engineering useful ideas into polished products.</AnimatedText>
-                    <AnimatedText>
+                    <span className="eyebrow">About the developer</span>
+                    <h2 className="about-heading-name">Rohit Kumar</h2>
+                    <p className="about-heading-tagline">Engineering useful ideas into polished products.</p>
+                    <p className="about-heading-description">
                         I’m a Full Stack Developer interested in frontend craft and end-to-end product development.
                         I enjoy bringing clear, intuitive experiences together with dependable application logic.
-                    </AnimatedText>
+                    </p>
                 </div>
                 <article className="about-card holographic-panel">
                     <div className="about-card-heading">

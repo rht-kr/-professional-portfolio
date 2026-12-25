@@ -1,11 +1,26 @@
 
 const Project = require("../models/Project");
 
+const PROJECT_CACHE_TTL_MS = 30_000;
+let projectsCache = { expiresAt: 0, projects: null };
+
+const clearProjectsCache = () => {
+    projectsCache = { expiresAt: 0, projects: null };
+};
+
 // Get All Projects
 const getProjects = async (req, res) => {
     try {
-        const projects = await Project.find().sort({ createdAt: -1 });
+        let projects = projectsCache.projects;
+        const cacheHit = projects && projectsCache.expiresAt > Date.now();
 
+        if (!cacheHit) {
+            projects = await Project.find().sort({ createdAt: -1 }).lean();
+            projectsCache = { projects, expiresAt: Date.now() + PROJECT_CACHE_TTL_MS };
+        }
+
+        res.set("Cache-Control", "public, max-age=15, stale-while-revalidate=15");
+        res.set("X-Project-Cache", cacheHit ? "HIT" : "MISS");
         res.status(200).json({
             success: true,
             count: projects.length,
@@ -79,6 +94,7 @@ const createProject = async (req, res) => {
             liveUrl,
             featured
         });
+        clearProjectsCache();
 
         res.status(201).json({
             success: true,
@@ -139,6 +155,8 @@ const updateProject = async (req, res) => {
             });
         }
 
+        clearProjectsCache();
+
         res.status(200).json({
             success: true,
             project
@@ -162,6 +180,8 @@ const deleteProject = async (req, res) => {
                 message: "Project not found"
             });
         }
+
+        clearProjectsCache();
 
         res.status(200).json({
             success: true,
